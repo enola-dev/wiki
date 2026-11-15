@@ -7,3 +7,4 @@
 - [Gradle](gradle/index.md) - Gradle is an open-source build automation tool primarily used for JVM projects (Java, Kotlin, Scala) with declarative Kotlin DSL (build.gradle.kts) and Groovy DSL support, incremental compilation, build caching, and configuration caching.
 - [Java](java/index.md)
 - [Nix](nix/index.md) - Nix is a purely functional package manager and build system that provides reproducible, declarative, and isolated software environments across Linux distributions and macOS.
+- [Web](web/index.md)

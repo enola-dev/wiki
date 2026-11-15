@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core Web Vitals Optimization for Vite and React SPAs</title>
+<link rel="alternate" type="text/markdown" href="core-web-vitals-spa.md">
+<link rel="stylesheet" href="../../../wiki.css">
+<script type="module" src="../../../wiki.js"></script>
+<script>
+  if (location.protocol === 'file:') {
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('pre.mermaid').forEach(el => {
+        const msg = document.createElement('p');
+        msg.className = 'mermaid-file-warning';
+        msg.textContent = 'Please serve this page over HTTP instead of file://';
+        el.replaceWith(msg);
+      });
+    });
+  }
+</script>
+</head>
+<body>
+<div class="header-actions">
+  <a class="action-button md-button" href="core-web-vitals-spa.md">Markdown</a>
+  <a class="action-button edit-button" href="https://github.com/enola-dev/wiki/edit/main/docs/computer/programming/web/core-web-vitals-spa.md" target="_blank">Edit</a>
+</div>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../../index.html">Home</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../../index.html">Computer</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../index.html">Programming</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="index.html">Web</a>
+</nav>
+<h1 id="core-web-vitals-optimization-for-vite-and-react-spas">Core Web Vitals Optimization for Vite and React SPAs</h1>
+<p>Optimizing <strong>Largest Contentful Paint (LCP)</strong> and <strong>Cumulative Layout Shift (CLS)</strong> in client-rendered React and Vite Single-Page Applications (SPAs) backed by static HTML skeletons requires keeping entry bundles free of bulk documentation payloads, locking navigation bar geometry across asynchronous auth/data fetches, aligning pre-hydration skeleton CSS with hydrated components, and preloading primary web fonts early.</p>
+<h2 id="splitting-route-metadata-from-content-payloads">Splitting Route Metadata from Content Payloads</h2>
+<p>A common mobile LCP bottleneck in SPAs occurs when routing or redirect configuration imports a large generated content map (such as pre-rendered HTML and raw Markdown across multiple locales) directly into the application shell (<code>App.tsx</code> or <code>routes.ts</code>). Even when page components are code-split via <code>React.lazy</code>, importing the shared data module pulls the entire payload into the entry chunk (<code>main-*.js</code>), delaying parsing, execution, and hydration on mobile CPUs.</p>
+<ul>
+<li><strong>Extract Lightweight Metadata</strong>: Emit a separate tiny metadata module (<code>docs-meta.generated.ts</code> containing only <code>firstSlug</code> and <code>slugs[]</code> per locale) during docs generation alongside the heavy content payload (<code>docs-data.generated.ts</code>). Import only the metadata module in routing tables, sitemap helpers, and landing redirects so lazy docs routes own the heavy chunk.</li>
+<li><strong>Lazy-Load Non-Critical Header Modals</strong>: Keep modal dialogs triggered by navbar buttons behind <code>React.lazy(...)</code> and <code>&lt;Suspense fallback={null}&gt;</code>, rendering them conditionally only when opened.</li>
+</ul>
+<p>In a Vite + React application with 4 locales of documentation, decoupling route metadata and lazy-loading header modals reduced the entry bundle from ~1.25 MB to ~343 KB (<code>~107 KB</code> gzipped) and lowered mobile Lighthouse LCP from <code>5.7 s</code> (<code>Score: 0.16</code>) to <code>0.8 s</code> (<code>Score: 1.0</code>).</p>
+<h2 id="locking-navigation-bar-height-across-async-state">Locking Navigation Bar Height Across Async State</h2>
+<p>Real-User Monitoring (RUM) often reports vertical CLS on <code>&lt;main&gt;</code> (<code>min-h-[calc(100vh-...)]</code>) when an unfixed <code>&lt;nav&gt;</code> above it changes height by even a few pixels as client authentication or user-balance fetches settle asynchronously.</p>
+<ul>
+<li><strong>Fix Row and Container Heights</strong>: Apply explicit <code>min-height</code> / <code>height</code> constraints (e.g., <code>min-h-7 md:h-9</code> on the nav inner wrapper and <code>h-9</code> on action button groups) instead of letting padding and font-size changes expand the header bar mid-load.</li>
+<li><strong>Render Locale Controls Unconditionally</strong>: Mount locale switchers outside async auth gates (<code>&lt;Show&gt;</code>) so controls do not pop in or jump horizontally/vertically after auth initialization.</li>
+<li><strong>Reserve Auth-Loading Slots</strong>: Check auth readiness (<code>useAuth().isLoaded</code>) and render an identically sized placeholder while authentication state is pending, preventing signed-in/signed-out swap jumps.</li>
+<li><strong>Match Skeleton and Loaded Control Geometry</strong>: Ensure async badges (such as a credit meter loading placeholder vs rendered button) share identical height (<code>h-8</code>) and icon links use fixed-square boxes (<code>h-9 w-9</code>) rather than oversized emoji padding.</li>
+</ul>
+<h2 id="aligning-pre-hydration-skeletons-with-hydrated-views">Aligning Pre-Hydration Skeletons with Hydrated Views</h2>
+<p>When serving an immediate static HTML shell inside <code>index.html</code> to accelerate FCP/LCP before React mounts, even small CSS discrepancies between <code>.skeleton-*</code> rules and the live Tailwind component classes produce layout shifts upon hydration:</p>
+<ul>
+<li><strong>Match Breakpoints and Type Metrics</strong>: Keep mobile/tablet padding, <code>min-height</code>, heading/subtitle font sizes, badge line heights, code-preview heights, and stacked mobile CTA flex directions identical between the shell CSS and the hydrated component.</li>
+<li><strong>Clear Route-Mismatched Hero Skeletons</strong>: If a build step pre-renders multiple public routes from <code>index.html</code>, replace landing-page hero markup inside <code>&lt;main class=&quot;skeleton-main&quot;&gt;</code> with an empty container on non-landing routes (e.g., pricing or agent catalog pages) so non-landing visitors never flash and replace landing hero geometry.</li>
+</ul>
+<h2 id="preloading-primary-web-fonts-and-stabilizing-fallbacks">Preloading Primary Web Fonts and Stabilizing Fallbacks</h2>
+<p>Inlining full CSS bundles into production HTML guarantees fast FCP, yet discovering <code>@font-face</code> rules near the bottom of an inlined <code>&lt;style&gt;</code> block delays font downloads until CSS tokenization finishes.</p>
+<ul>
+<li><strong>Inject Font Preload Tags Before Inlined CSS</strong>: Emit <code>&lt;link rel=&quot;preload&quot; as=&quot;font&quot; type=&quot;font/woff2&quot; href=&quot;/assets/&lt;primary-font&gt;.woff2&quot; crossorigin /&gt;</code> ahead of the inlined <code>&lt;style&gt;</code> block so the browser initiates the WOFF2 request alongside initial document parsing. Because Vite's dev server resolves CSS and <code>@fontsource</code> assets dynamically via ESM without production preloads, Playwright dev-mode runs can still observe minor mobile wrap shifts while built <code>dist/</code> artifacts audited by Lighthouse achieve <code>CLS: 0</code>.</li>
+<li><strong>Match Fallback Proportions</strong>: Add <code>font-size-adjust: from-font</code> on <code>body</code> to align fallback glyph x-heights with the web font and reduce text reflow on swap.</li>
+</ul>
+<h2 id="testing-strategy">Testing Strategy</h2>
+<p>Combining two complementary checks prevents regressions across both dev iteration and production artifacts:</p>
+<ul>
+<li><strong>Vitest Data-Lockstep Unit Test</strong>: Assert that lightweight route metadata (<code>DOCS_META_BY_LOCALE</code>) matches <code>Object.keys(DOCS_DATA_BY_LOCALE[locale].pages)</code> and every normalized route appears in <code>getAllRoutes()</code>.</li>
+<li><strong>Playwright Layout-Stability Test + Production Lighthouse Audit</strong>: Inject a <code>PerformanceObserver</code> for <code>layout-shift</code> entries (<code>!hadRecentInput</code>), verify <code>&lt;nav&gt;</code> height and <code>&lt;main&gt;</code> <code>y</code>-coordinate invariance across delayed <code>/v1/accounts/me</code> responses (with list endpoints like <code>/v1/ai/agents</code> mocked cleanly so error alerts do not mask header measurements), and validate final production bundles via Lighthouse (<code>[[https://web.dev/articles/vitals]]</code>).</li>
+</ul>
+</body>
+</html>

@@ -70,7 +70,7 @@ See [Git Reftable Storage Backend](../git/reftable.md) for details, diagnosis, a
 
 ## References
 
-- [Nix & NixOS | Declarative builds and deployments](https://nixos.org)
+- [Nix & NixOS | Reproducible builds and deployments](https://nixos.org)
 - [Flakes &#8212; nix.dev  documentation](https://nix.dev/concepts/flakes)
 - [direnv – unclutter your .profile | direnv](https://direnv.net)
 - [Bazel Build System](../bazel/bazel.md)
