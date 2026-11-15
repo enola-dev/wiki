@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bing Webmaster Tools</title>
+<link rel="alternate" type="text/markdown" href="bing.md">
+<link rel="stylesheet" href="../../../wiki.css">
+<script type="module" src="../../../wiki.js"></script>
+<script>
+  if (location.protocol === 'file:') {
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('pre.mermaid').forEach(el => {
+        const msg = document.createElement('p');
+        msg.className = 'mermaid-file-warning';
+        msg.textContent = 'Please serve this page over HTTP instead of file://';
+        el.replaceWith(msg);
+      });
+    });
+  }
+</script>
+</head>
+<body>
+<div class="header-actions">
+  <a class="action-button md-button" href="bing.md">Markdown</a>
+  <a class="action-button edit-button" href="https://github.com/enola-dev/wiki/edit/main/docs/marketing/online/seo/bing.md" target="_blank">Edit</a>
+</div>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../../index.html">Home</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../../index.html">Marketing</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../index.html">Online</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="index.html">Seo</a>
+</nav>
+<h1 id="bing-webmaster-tools">Bing Webmaster Tools</h1>
+<p><a href="https://www.bing.com/webmaster/tools/">Bing Webmaster Tools</a> is Microsoft's free search console for monitoring how Bing crawls, indexes, and ranks a website—and by extension how pages appear in <strong>ChatGPT Search</strong>, which relies on Bing's web index.</p>
+<h2 id="setup--verification">Setup &amp; Verification</h2>
+<ul>
+<li><strong>Import from Google Search Console</strong>: If the domain is already verified in <a href="google.html">Google Search Console and Analytics</a>, Bing Webmaster Tools can import the property and verification status directly.</li>
+<li><strong>XML File Verification (<code>BingSiteAuth.xml</code>)</strong>: Alternatively, upload <code>BingSiteAuth.xml</code> to the site root (<code>https://example.com/BingSiteAuth.xml</code>) to prove ownership.</li>
+<li><strong>DNS TXT Record</strong>: Add the provided verification TXT record to DNS.</li>
+</ul>
+<h2 id="sitemaps--fast-indexing">Sitemaps &amp; Fast Indexing</h2>
+<ul>
+<li>Submit <code>https://example.com/sitemap.xml</code> under <strong>Sitemaps</strong> so Bing discovers all canonical URLs.</li>
+<li>Pair Bing Webmaster Tools with <a href="indexnow.html">IndexNow</a> to push newly published or updated URLs immediately after each deployment.</li>
+</ul>
+</body>
+</html>

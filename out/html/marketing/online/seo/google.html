@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Search Console and Analytics</title>
+<link rel="alternate" type="text/markdown" href="google.md">
+<link rel="stylesheet" href="../../../wiki.css">
+<script type="module" src="../../../wiki.js"></script>
+<script>
+  if (location.protocol === 'file:') {
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('pre.mermaid').forEach(el => {
+        const msg = document.createElement('p');
+        msg.className = 'mermaid-file-warning';
+        msg.textContent = 'Please serve this page over HTTP instead of file://';
+        el.replaceWith(msg);
+      });
+    });
+  }
+</script>
+</head>
+<body>
+<div class="header-actions">
+  <a class="action-button md-button" href="google.md">Markdown</a>
+  <a class="action-button edit-button" href="https://github.com/enola-dev/wiki/edit/main/docs/marketing/online/seo/google.md" target="_blank">Edit</a>
+</div>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../../index.html">Home</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../../index.html">Marketing</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../index.html">Online</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="index.html">Seo</a>
+</nav>
+<h1 id="google-search-console-and-analytics">Google Search Console and Analytics</h1>
+<p>Google provides two complementary free tools for organic search visibility and user-behavior measurement: <strong>Google Search Console (GSC)</strong> and <strong>Google Analytics 4 (GA4)</strong>. (For Microsoft Bing and ChatGPT Search, see <a href="bing.html">Bing Webmaster Tools</a> and <a href="indexnow.html">IndexNow</a>.)</p>
+<h2 id="google-search-console-gsc">Google Search Console (GSC)</h2>
+<p>GSC measures search impressions, clicks, average position, crawl diagnostics, and canonical selection.</p>
+<ul>
+<li><strong>Property Type</strong>: Prefer a <strong>Domain property</strong> (<code>sc-domain:example.com</code>) verified via DNS TXT record so <code>http</code>/<code>https</code> and subdomains are consolidated.</li>
+<li><strong>Sitemaps</strong>: Submit <code>https://example.com/sitemap.xml</code> containing only canonical, indexable URLs (excluding <code>noindex</code> or redirected pages).</li>
+<li><strong>URL Inspection</strong>: Check whether Google respects your <code>&lt;link rel=&quot;canonical&quot;&gt;</code> and use <strong>Request Indexing</strong> in the web UI for priority pages (note: Google provides no public API for Request Indexing).</li>
+</ul>
+<h2 id="google-analytics-4-ga4">Google Analytics 4 (GA4)</h2>
+<p>GA4 measures on-site sessions, engagement, and conversions.</p>
+<ul>
+<li><strong>Consent Mode v2 (<code>gcs</code>)</strong>: When <code>analytics_storage</code> is <code>'denied'</code>, pings carry <code>gcs=G100</code> (cookieless modeling pings that may not populate standard Realtime/User reports on low-traffic sites). Granting first-party <code>analytics_storage: 'granted'</code> (with <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> <code>'denied'</code>) sends <code>gcs=G101</code>.</li>
+<li><strong>Product Linking</strong>: Link GSC (<code>sc-domain:example.com</code>) inside <strong>GA4 Admin -&gt; Product Links -&gt; Search Console Links</strong> to combine search queries and landing-page impressions with on-site engagement in GA4.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seo</title>
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="stylesheet" href="../../../wiki.css">
+<script type="module" src="../../../wiki.js"></script>
+<script>
+  if (location.protocol === 'file:') {
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('pre.mermaid').forEach(el => {
+        const msg = document.createElement('p');
+        msg.className = 'mermaid-file-warning';
+        msg.textContent = 'Please serve this page over HTTP instead of file://';
+        el.replaceWith(msg);
+      });
+    });
+  }
+</script>
+</head>
+<body>
+<div class="header-actions">
+  <a class="action-button md-button" href="index.md">Markdown</a>
+  <a class="action-button edit-button" href="https://github.com/enola-dev/wiki/new/main/docs/marketing/online/seo?filename=README.md" target="_blank">Edit</a>
+</div>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../../index.html">Home</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../../index.html">Marketing</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../index.html">Online</a>
+</nav>
+<h1 id="seo">Seo</h1>
+<h2 id="articles">Articles</h2>
+<ul>
+<li><a href="bing.html">Bing Webmaster Tools</a> - Bing Webmaster Tools is Microsoft's free search console for monitoring how Bing crawls, indexes, and ranks a website—and by extension how pages appear in ChatGPT Search, which relies on Bing's web index.</li>
+<li><a href="google.html">Google Search Console and Analytics</a> - Google provides two complementary free tools for organic search visibility and user-behavior measurement: Google Search Console (GSC) and Google Analytics 4 (GA4). (For Microsoft Bing and ChatGPT Search, see <a href="bing.html">Bing Webmaster Tools</a> and <a href="indexnow.html">IndexNow</a>.)</li>
+<li><a href="indexnow.html">IndexNow</a> - IndexNow is an open protocol (documented at bing.com/indexnow) that lets websites notify participating search engines immediately whenever URLs are added, updated, or deleted, rather than waiting for periodic crawler discovery.</li>
+</ul>
+</body>
+</html>
