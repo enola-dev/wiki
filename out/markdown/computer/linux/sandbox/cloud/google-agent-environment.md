@@ -14,3 +14,7 @@ Managed Linux sandbox environments for [Google Antigravity](../../../ai/software
 
 See [https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/](https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/)
 and [https://ai.google.dev/gemini-api/docs/agent-environment](https://ai.google.dev/gemini-api/docs/agent-environment).
+
+## Related
+
+- [E2B](e2b.md)

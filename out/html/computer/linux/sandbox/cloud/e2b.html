@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E2B</title>
+<link rel="alternate" type="text/markdown" href="e2b.md">
+<link rel="stylesheet" href="../../../../wiki.css">
+<script type="module" src="../../../../wiki.js"></script>
+<script>
+  if (location.protocol === 'file:') {
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('pre.mermaid').forEach(el => {
+        const msg = document.createElement('p');
+        msg.className = 'mermaid-file-warning';
+        msg.textContent = 'Please serve this page over HTTP instead of file://';
+        el.replaceWith(msg);
+      });
+    });
+  }
+</script>
+</head>
+<body>
+<div class="header-actions">
+  <a class="action-button md-button" href="e2b.md">Markdown</a>
+  <a class="action-button edit-button" href="https://github.com/enola-dev/wiki/edit/main/docs/computer/linux/sandbox/cloud/e2b.md" target="_blank">Edit</a>
+</div>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../../../index.html">Home</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../../../index.html">Computer</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../../index.html">Linux</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="../index.html">Sandboxes</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <a href="index.html">Cloud Sandboxes</a>
+</nav>
+<h1 id="e2b">E2B</h1>
+<p><a href="https://e2b.dev">E2B</a> is an open-source (Apache-2.0) cloud sandbox platform that provides isolated Linux Firecracker microVMs for running AI-generated code, shell commands, browsers, and tools.</p>
+<h2 id="architecture">Architecture</h2>
+<ul>
+<li><strong>Firecracker microVMs</strong>: Each sandbox runs in its own hardware-virtualized microVM with a dedicated Linux kernel and ~150 ms startup from snapshots.</li>
+<li><strong><code>envd</code> in-VM daemon</strong>: Runs inside each sandbox to expose command execution (including streaming stdout/stderr and PTY terminals), filesystem operations, and port forwarding over HTTP/Connect.</li>
+<li><strong>Control plane &amp; templates</strong>: Manages sandbox lifecycles via a REST API (<code>api.e2b.app</code>) and builds reusable sandbox environments from custom container/Dockerfile templates.</li>
+</ul>
+<h2 id="key-features">Key Features</h2>
+<ul>
+<li><strong>Stateful pause, resume, and forking</strong>: Snapshots both memory and disk so multi-turn agent sessions can pause between turns and resume later (including auto-resume on incoming traffic) or fork from a prepared environment.</li>
+<li><strong>Specialized sandboxes &amp; MCP Gateway</strong>: Includes a stateful Code Interpreter (Python, JS/TS, and other languages), a graphical Desktop Sandbox for computer-use and browser automation, and a built-in MCP Gateway running inside the sandbox.</li>
+<li><strong>SDKs and REST API</strong>: Provides official Python and JavaScript/TypeScript SDKs, plus an HTTP REST control plane and <code>envd</code> API usable from any other language (such as Java).</li>
+<li><strong>Deployment &amp; billing</strong>: Offered as a managed cloud service (per-second vCPU/RAM billing), Enterprise Bring Your Own Cloud (BYOC), or self-hosted (<em>E2B Embed</em> via Docker Compose or Terraform) on x86-64 Linux hosts with <code>/dev/kvm</code>.</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="google-agent-environment.html">Google Cloud Gemini Agent Environments</a></li>
+<li><a href="../exe-dev.html">exe.dev</a></li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://e2b.dev">e2b.dev</a></li>
+<li><a href="https://github.com/e2b-dev/E2B">github.com/e2b-dev/E2B</a></li>
+</ul>
+</body>
+</html>
